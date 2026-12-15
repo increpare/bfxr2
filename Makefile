@@ -22,7 +22,6 @@ build: node_modules/.package-lock.json
 	$(NODE) compile.js
 
 desktop: node_modules/.package-lock.json
-	$(NODE) scripts/gui95-icons.mjs
 	$(NODE) desktop/package.js
 	$(NODE) scripts/gui95-app.mjs pack
 	$(NODE) scripts/gui95-app.mjs paths

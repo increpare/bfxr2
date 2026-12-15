@@ -3,8 +3,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const output = path.join(__dirname, 'build');
+require('node:child_process').execFileSync(process.execPath, ['scripts/gui95-icons.mjs'], { cwd: root, stdio: 'inherit' });
 fs.mkdirSync(output, { recursive: true });
-for (const name of ['js', 'css', 'img', 'favicon.ico', 'favicon.svg', 'LICENSE']) {
+fs.copyFileSync(path.join(root, 'gui95-icons', 'app.ico'), path.join(output, 'favicon.ico'));
+for (const name of ['js', 'css', 'img', 'favicon.svg', 'LICENSE']) {
   fs.cpSync(path.join(root, name), path.join(output, name), { recursive: true });
 }
 for (const name of ['renderer.js', 'win95.css', 'caption-controls.css', 'assets', 'NOTICES.txt']) {

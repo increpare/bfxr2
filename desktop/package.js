@@ -17,14 +17,27 @@ if (process.platform === 'darwin') {
   const plist = path.join(bundle, 'Contents', 'Info.plist');
   fs.writeFileSync(plist, fs.readFileSync(plist, 'utf8').replaceAll('com.github.Electron', 'net.bfxr.desktop').replace(/(<key>CFBundle(?:DisplayName|Name)<\/key>\s*<string>)Electron(<\/string>)/g, '$1Bfxr$2'));
   resources = path.join(bundle, 'Contents', 'Resources');
+  fs.copyFileSync(path.join(root, 'gui95-icons', 'app.icns'), path.join(resources, 'electron.icns'));
   executable = bundle;
 } else {
   const binary = process.platform === 'win32' ? 'electron.exe' : 'electron';
   const name = process.platform === 'win32' ? 'Bfxr.exe' : 'bfxr';
   fs.cpSync(runtime, target, { recursive: true, filter: source => path.basename(source) !== binary });
   executable = path.join(target, name);
-  fs.copyFileSync(path.join(runtime, binary), executable);
-  if (process.platform !== 'win32') fs.chmodSync(executable, 0o755);
+  if (process.platform === 'win32') {
+    // Explorer and the suite launcher read the executable's icon before the window opens.
+    const { NtExecutable, NtExecutableResource, Data, Resource } = require('resedit');
+    const exe = NtExecutable.from(fs.readFileSync(path.join(runtime, binary)), { ignoreCert: true });
+    const resources = NtExecutableResource.from(exe);
+    const [group] = Resource.IconGroupEntry.fromEntries(resources.entries);
+    const icon = Data.IconFile.from(fs.readFileSync(path.join(root, 'gui95-icons', 'app.ico')));
+    Resource.IconGroupEntry.replaceIconsForResource(resources.entries, group.id, group.lang, icon.icons.map(item => item.data));
+    resources.outputResource(exe);
+    fs.writeFileSync(executable, Buffer.from(exe.generate()));
+  } else {
+    fs.copyFileSync(path.join(runtime, binary), executable);
+    fs.chmodSync(executable, 0o755);
+  }
   resources = path.join(target, 'resources');
 }
 const app = path.join(resources, 'app');

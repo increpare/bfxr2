@@ -46,7 +46,7 @@ const icons95 = {
 };
 document.addEventListener('DOMContentLoaded', () => {
   const shell = document.createElement('header');
-  shell.innerHTML = `<div class="caption95"><span class="app-icon">${glyph95('<path fill="#fff" stroke="#000" d="M1 1h14v14H1z"/><path stroke="#000" fill="none" d="M2 8h2l2-5 3 10 2-5h3"/>')}</span><strong>Bfxr — Sound Effects</strong>
+  shell.innerHTML = `<div class="caption95"><img class="app-icon" src="favicon.svg" alt=""><strong>Bfxr — Sound Effects</strong>
     <div class="gui95-caption-controls"><button type="button" class="gui95-caption-button" data-caption-icon="minimize" aria-label="Minimize" data-window="minimize"></button>
     <button type="button" class="gui95-caption-button" data-caption-icon="maximize" aria-label="Maximize" data-window="maximize"></button>
     <button type="button" class="gui95-caption-button" data-caption-icon="close" aria-label="Close window" data-window="close"></button></div></div>

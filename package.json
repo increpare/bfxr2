@@ -36,6 +36,7 @@
   "homepage": "https://github.com/increpare/bfxr2#readme",
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "electron": "^44.6.0"
+    "electron": "^44.6.0",
+    "resedit": "1.7.2"
   }
 }

@@ -25,7 +25,7 @@
     {
       "name": "app",
       "svg": "favicon.svg",
-      "style": "pixel"
+      "style": "smooth"
     }
   ]
 }
